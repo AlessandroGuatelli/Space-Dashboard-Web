@@ -109,6 +109,22 @@ async function showNeo() {
   }
 }
 
+// --- Bolidi (copia del dataset NASA in data/bolidi.json) ---
+async function showFireball() {
+  status("fireball", "Caricamento…");
+  try {
+    const d = await getJson("data/bolidi.json");
+    const rows = d.map((b) => [b.date_time_peak_brightness_ut?.slice(0, 10), b.latitude_deg, b.longitude_deg,
+      b.altitude_km, b.velocity_km_s, b.calculated_total_impact_energy_kt])
+      .sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+    table("fireball", [{ title: "Data" }, { title: "Latitudine" }, { title: "Longitudine" },
+      { title: "Altitudine (km)" }, { title: "Velocità (km/s)" }, { title: "Energia (kt)" }], rows);
+    status("fireball", `${rows.length} bolidi, dal più recente (${rows[0][0]}).`);
+  } catch (e) {
+    status("fireball", `Dati non disponibili. ${e.message}`);
+  }
+}
+
 // --- Meteoriti (Supabase) ---
 const PAGE = 50;
 let page = 0, request = 0;
@@ -143,7 +159,7 @@ let debounce;
 $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() => { page = 0; showMeteor(); }, 300); };
 
 // --- Schede ---
-const tabs = { iss: showIss, people: showPeople, neo: showNeo, meteor: showMeteor };
+const tabs = { iss: showIss, people: showPeople, neo: showNeo, fireball: showFireball, meteor: showMeteor };
 function openTab(id) {
   clearInterval(timer);
   document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));
@@ -152,3 +168,6 @@ function openTab(id) {
 }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
 openTab("iss");
+getJson(`${CONFIG.supabaseUrl}/rest/v1/meteorites?select=id&limit=1`, { headers: { apikey: CONFIG.supabaseKey } })
+  .then((rows) => { $('[data-tab="meteor"]').hidden = rows.length === 0; })
+  .catch(() => {});

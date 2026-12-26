@@ -1,7 +1,7 @@
 # Space Dashboard Web
 
 Versione web di Space Dashboard: posizione della ISS in diretta, persone nello spazio,
-asteroidi in avvicinamento e archivio dei meteoriti.
+asteroidi in avvicinamento, bolidi e archivio dei meteoriti.
 
 Sito statico, senza build. Per provarlo in locale: `python -m http.server`, poi apri http://localhost:8000.
 
@@ -10,7 +10,14 @@ Sito statico, senza build. Per provarlo in locale: `python -m http.server`, poi 
 In **Settings → Pages → Build and deployment**, scegli **GitHub Actions** come sorgente.
 Ogni push su `main` pubblica il sito.
 
+## Bolidi
+
+`data/bolidi.json` è una copia del dataset NASA "Fireball and Bolide Reports"
+(https://data.nasa.gov/docs/legacy/Fireball_And_Bolide_Reports/mc52-syum.json). Non si aggiorna da sola.
+
 ## Meteoriti
+
+La scheda compare solo quando la tabella contiene dati.
 
 I dati stanno nella tabella `meteorites` di Supabase (sola lettura per il sito).
 Per caricarli, parti dal dataset NASA "Meteorite Landings":
