@@ -60,9 +60,10 @@ async function updateIss() {
 function showIss() {
   if (!map) {
     map = L.map("map").setView([0, 0], 3);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: "© OpenStreetMap contributors",
     }).addTo(map);
+    L.control.layers({ Mappa: streets, Satellite: satelliteLayer() }).addTo(map);
     marker = L.marker([0, 0]);
     trail = L.polyline([], { color: "#e0383e" }).addTo(map);
   }
@@ -149,7 +150,8 @@ let debounce;
 $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() => { page = 0; showMeteor(); }, 300); };
 
 // --- Schede ---
-const tabs = { iss: showIss, people: showPeople, neo: showNeo, fireball: showFireball, meteor: showMeteor };
+const tabs = { iss: showIss, people: showPeople, neo: showNeo, fireball: showFireball, meteor: showMeteor,
+  weather: () => showWeather(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);
   document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));
@@ -157,7 +159,7 @@ function openTab(id) {
   tabs[id]();
 }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
-openTab("iss");
+addEventListener("DOMContentLoaded", () => openTab("iss"));
 getJson(`${CONFIG.supabaseUrl}/rest/v1/meteorites?select=id&limit=1`, { headers: { apikey: CONFIG.supabaseKey } })
   .then((rows) => { $('[data-tab="meteor"]').hidden = rows.length === 0; })
   .catch(() => {});

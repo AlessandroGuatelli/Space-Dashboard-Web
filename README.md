@@ -20,6 +20,11 @@ La tabella `fireballs` di Supabase contiene una copia del dataset NASA "Fireball
 La funzione `neo` (in `supabase/functions`) interroga la NASA una volta al giorno e salva il risultato.
 La chiave si imposta in Supabase come segreto `NASA_API_KEY`; senza, usa `DEMO_KEY`.
 
+## Altre funzioni NASA
+
+- Meteo spaziale (DONKI) e foto della Terra (EPIC): funzione `nasa` in `supabase/functions`.
+- Foto del giorno (APOD), archivio immagini e mappa satellitare (GIBS): il browser li chiama direttamente, senza chiave.
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.

@@ -15,6 +15,10 @@
       <button data-tab="people">Persone nello spazio</button>
       <button data-tab="neo">Asteroidi vicini</button>
       <button data-tab="fireball">Bolidi</button>
+      <button data-tab="weather">Meteo spaziale</button>
+      <button data-tab="epic">La Terra oggi</button>
+      <button data-tab="apod">Foto del giorno</button>
+      <button data-tab="library">Archivio NASA</button>
       <button data-tab="meteor" hidden>Meteoriti</button>
     </nav>
   </header>
@@ -44,6 +48,27 @@
       <p class="status" role="status"></p>
       <div class="table"></div>
     </section>
+    <section id="weather">
+      <h2>Meteo spaziale</h2>
+      <p class="status" role="status"></p>
+      <div class="content"></div>
+    </section>
+    <section id="epic">
+      <h2>La Terra oggi</h2>
+      <p class="status" role="status"></p>
+      <div class="content"></div>
+    </section>
+    <section id="apod">
+      <h2>Foto astronomica del giorno</h2>
+      <p class="status" role="status"></p>
+      <div class="content"></div>
+    </section>
+    <section id="library">
+      <h2>Archivio immagini NASA</h2>
+      <form><input type="search" id="query" placeholder="Per esempio: Saturn" aria-label="Cerca nell'archivio NASA"> <button>Cerca</button></form>
+      <p class="status" role="status"></p>
+      <div class="content grid"></div>
+    </section>
     <section id="meteor">
       <h2>Impatti di meteoriti</h2>
       <input type="search" id="search" placeholder="Cerca per nome" aria-label="Cerca un meteorite per nome">
@@ -52,9 +77,10 @@
       <div class="pager"><button id="prev">← Precedenti</button><span id="page"></span><button id="next">Successivi →</button></div>
     </section>
   </main>
-  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, Supabase</footer>
+  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, Supabase</footer>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/nasa.js"></script>
 </body>
 </html>
