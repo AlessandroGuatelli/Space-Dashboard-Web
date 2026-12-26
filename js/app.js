@@ -152,7 +152,9 @@ $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() 
 // --- Schede ---
 const tabs = { iss: showIss, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
   home: () => showHome(), launches: () => showLaunches(), exo: () => showExo(), news: () => showNews(),
-  weather: () => { showNoaa(); showWeather(); }, epic: () => showEpic(), apod: () => showApod(), library: () => {} };
+  weather: () => { showNoaa(); showWeather(); },
+  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(),
+  missions: () => showMissions(), alerts: () => showAlerts(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);
   document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));

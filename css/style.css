@@ -44,3 +44,10 @@ h3 { font-size: 1rem; }
 nav.sub { margin-top: -6px; }
 nav.sub[hidden] { display: none; }
 nav.sub button { font-size: .9rem; padding: 5px 12px; }
+.map { height: 65vh; border-radius: 12px; }
+#globe-view { height: 65vh; overflow: hidden; border-radius: 12px; }
+.solar { display: block; width: 100%; max-height: 75vh; }
+#solar-days { width: 100%; }
+#alerts-form { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.leaflet-popup-content { color: #111; }
+.leaflet-popup-content a { color: #0b57d0; }

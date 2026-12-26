@@ -18,28 +18,37 @@
       <button data-group="orbit">In orbita</button>
       <button data-group="earth">Terra e Sole</button>
       <button data-group="rocks">Asteroidi e meteore</button>
+      <button data-group="sky">Cielo</button>
       <button data-group="explore">Esplora</button>
+      <button data-tab="alerts">Avvisi</button>
       <button id="translate" hidden>Traduci in italiano</button>
     </nav>
     <nav class="sub" data-of="orbit" aria-label="In orbita" hidden>
       <button data-tab="iss">ISS in diretta</button>
       <button data-tab="people">Persone nello spazio</button>
+      <button data-tab="globe">Globo 3D</button>
       <button data-tab="launches">Lanci</button>
     </nav>
     <nav class="sub" data-of="earth" aria-label="Terra e Sole" hidden>
       <button data-tab="epic">La Terra oggi</button>
       <button data-tab="weather">Meteo spaziale</button>
+      <button data-tab="events">Eventi sulla Terra</button>
     </nav>
     <nav class="sub" data-of="rocks" aria-label="Asteroidi e meteore" hidden>
       <button data-tab="neo">Asteroidi vicini</button>
       <button data-tab="fireball">Bolidi</button>
       <button data-tab="meteor" hidden>Meteoriti</button>
     </nav>
+    <nav class="sub" data-of="sky" aria-label="Cielo" hidden>
+      <button data-tab="sky">Cielo di stasera</button>
+      <button data-tab="solar">Sistema solare</button>
+    </nav>
     <nav class="sub" data-of="explore" aria-label="Esplora" hidden>
       <button data-tab="apod">Foto del giorno</button>
       <button data-tab="library">Archivio NASA</button>
       <button data-tab="exo">Esopianeti</button>
       <button data-tab="news">Notizie ESA</button>
+      <button data-tab="missions">Missioni</button>
     </nav>
   </header>
   <main>
@@ -117,6 +126,46 @@
       <p class="status" role="status"></p>
       <div class="content"></div>
     </section>
+    <section id="globe">
+      <h2>La ISS sul globo</h2>
+      <p class="status" role="status"></p>
+      <div id="globe-view"></div>
+    </section>
+    <section id="events">
+      <h2>Eventi sulla Terra</h2>
+      <p class="status" role="status"></p>
+      <div id="events-map" class="map"></div>
+    </section>
+    <section id="sky">
+      <h2>Cielo di stasera</h2>
+      <p id="moon"></p>
+      <button type="button" id="find-planets">Mostra i pianeti dalla mia posizione</button>
+      <p class="status" role="status"></p>
+      <div class="table"></div>
+    </section>
+    <section id="solar">
+      <h2>Sistema solare</h2>
+      <p id="solar-date"></p>
+      <input type="range" id="solar-days" min="-365" max="365" value="0" aria-label="Sposta la data">
+      <div id="solar-view"></div>
+      <p class="note">Vista dall'alto. Le distanze e le dimensioni non sono in scala.</p>
+    </section>
+    <section id="missions">
+      <h2>Missioni spaziali</h2>
+      <div class="content"></div>
+    </section>
+    <section id="alerts">
+      <h2>Avvisi sul dispositivo</h2>
+      <form id="alerts-form">
+        <label><input type="checkbox" value="iss" checked> ISS visibile sopra di me</label>
+        <label><input type="checkbox" value="launches" checked> Lancio entro un'ora</label>
+        <label><input type="checkbox" value="aurora" checked> Tempesta geomagnetica (aurore)</label>
+        <button>Attiva o aggiorna</button>
+        <button type="button" id="alerts-off">Disattiva</button>
+      </form>
+      <p class="status" role="status"></p>
+      <p class="note">La posizione non viene inviata: al server arrivano solo gli orari dei passaggi e l'indirizzo di notifica del browser.</p>
+    </section>
     <section id="meteor">
       <h2>Impatti di meteoriti</h2>
       <input type="search" id="search" placeholder="Cerca per nome" aria-label="Cerca un meteorite per nome">
@@ -125,12 +174,14 @@
       <div class="pager"><button id="prev">← Precedenti</button><span id="page"></span><button id="next">Successivi →</button></div>
     </section>
   </main>
-  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, Supabase</footer>
+  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, NASA EONET, USGS, Supabase</footer>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/satellite/satellite.min.js"></script>
+  <script src="vendor/astronomy/astronomy.browser.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
   <script src="js/nasa.js"></script>
   <script src="js/extra.js"></script>
+  <script src="js/more.js"></script>
 </body>
 </html>

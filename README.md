@@ -31,6 +31,20 @@ La chiave si imposta in Supabase come segreto `NASA_API_KEY`; senza, usa `DEMO_K
 - Notizie e lista di rischio ESA, esopianeti: tramite la funzione `nasa`, con cache.
 - La traduzione usa il traduttore integrato del browser; il pulsante compare solo dove esiste.
 
+## Avvisi
+
+La funzione `push` genera le proprie chiavi al primo uso (tabella `push_config`, non leggibile dal sito).
+Un job `pg_cron` la richiama ogni 5 minuti:
+
+```sql
+select cron.schedule('push-tick', '*/5 * * * *', $$
+  select net.http_post(
+    url := 'https://xafvueazvechpwtfewno.supabase.co/functions/v1/push',
+    headers := '{"Content-Type":"application/json","Authorization":"Bearer CHIAVE_ANON"}'::jsonb,
+    body := '{"action":"tick"}'::jsonb)
+$$);
+```
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.
