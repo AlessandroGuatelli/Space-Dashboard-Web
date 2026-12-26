@@ -17,7 +17,7 @@ const link = (href, text) => el("a", text, { href: /^https:\/\//.test(href) ? hr
 async function load(id, work) {
   status(id, "Caricamento…");
   try {
-    status(id, (await work($(`#${id} .content`))) ?? "");
+    status(id, (await work($(`#${id} > .content`))) ?? "");
   } catch (e) {
     status(id, `Dati non disponibili. ${e.message}`);
   }
@@ -29,9 +29,10 @@ const showApod = () => load("apod", async (box) => {
     ? el("img", "", { src: a.hdurl, alt: a.alt || a.title, className: "photo" })
     : link(a.url, "Guarda il contenuto di oggi");
   box.replaceChildren(el("h3", a.title), el("p", a.date), media,
-    el("p", plainText(a.explanation).replace(/^Explanation:\s*/, "")),
+    el("p", plainText(a.explanation).replace(/^Explanation:\s*/, ""), { className: "tr" }),
     el("p", `Crediti: ${plainText(a.credit || a.copyright) || "NASA"}`, { className: "note" }),
     link(a.permalink, "Pagina originale"));
+  translate(box);
 });
 
 const showEpic = () => load("epic", async (box) => {
@@ -45,9 +46,10 @@ const showWeather = () => load("weather", async (box) => {
   box.replaceChildren(...list.map((n) => {
     const card = el("article");
     card.append(el("strong", `${n.type} · ${n.date.replace("T", " ").replace("Z", " UTC")}`),
-      el("p", n.summary || "Nessun riassunto."), link(n.url, "Dettagli"));
+      el("p", n.summary || "Nessun riassunto.", { className: "tr" }), link(n.url, "Dettagli"));
     return card;
   }));
+  translate(box);
   return `${list.length} avvisi negli ultimi 30 giorni (testi originali in inglese).`;
 });
 

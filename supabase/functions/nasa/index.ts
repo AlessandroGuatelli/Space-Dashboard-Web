@@ -1,4 +1,4 @@
-// Meteo spaziale (DONKI) e foto della Terra (EPIC): la chiave NASA resta sul server.
+// Fonti che passano dal server: per la chiave NASA oppure perché il browser non può leggerle direttamente.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { encodeBase64 } from "jsr:@std/encoding@1/base64";
 
@@ -16,7 +16,52 @@ async function nasa(path: string) {
   return res;
 }
 
+async function get(url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`La fonte ha risposto ${res.status}`);
+  return res;
+}
+const tap = async (query: string) =>
+  (await get(`https://exoplanetarchive.ipac.caltech.edu/TAP/sync?format=json&query=${encodeURIComponent(query)}`)).json();
+
 const feeds: Record<string, { hours: number; load: () => Promise<unknown> }> = {
+  esa_news: {
+    hours: 3,
+    async load() {
+      const xml = await (await get("https://www.esa.int/rss/science.rss")).text();
+      const tag = (item: string, name: string) =>
+        (item.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`))?.[1] ?? "").replace(/<!\[CDATA\[|\]\]>/g, "").trim();
+      return xml.split("<item>").slice(1, 16).map((item) => ({
+        title: tag(item, "title"), link: tag(item, "link"), date: tag(item, "pubDate"),
+        summary: tag(item, "description").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400),
+      }));
+    },
+  },
+  esa_risk: {
+    hours: 12,
+    async load() {
+      const text = await (await get("https://neo.ssa.esa.int/PSDB-portlet/download?file=esa_risk_list")).text();
+      const rows = text.split("\n").map((line) => line.split("|").map((c) => c.trim()))
+        .filter((c) => c.length >= 11 && /^\d{4}-\d{2}-\d{2}/.test(c[3]))
+        .map((c) => [c[0], Number(c[1]), c[3].slice(0, 10), c[4], Number(c[10])]);
+      if (!rows.length) throw new Error("Formato inatteso");
+      return rows.sort((a, b) => (b[4] as number) - (a[4] as number)).slice(0, 30);
+    },
+  },
+  exoplanets: {
+    hours: 24,
+    async load() {
+      const [planets, years] = await Promise.all([
+        tap("select top 1500 pl_name,hostname,disc_year,discoverymethod,pl_rade,sy_dist from pscomppars order by disc_year desc,pl_name"),
+        tap("select disc_year,count(*) as n from pscomppars group by disc_year order by disc_year"),
+      ]);
+      return {
+        planets: planets.map((p: any) => [p.pl_name, p.hostname, p.disc_year, p.discoverymethod, p.pl_rade,
+          p.sy_dist == null ? null : p.sy_dist * 3.2616]),
+        years: years.filter((y: any) => y.disc_year).map((y: any) => [y.disc_year, y.n]),
+      };
+    },
+  },
   donki: {
     hours: 1,
     async load() {

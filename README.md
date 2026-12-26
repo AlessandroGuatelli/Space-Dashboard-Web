@@ -25,6 +25,12 @@ La chiave si imposta in Supabase come segreto `NASA_API_KEY`; senza, usa `DEMO_K
 - Meteo spaziale (DONKI) e foto della Terra (EPIC): funzione `nasa` in `supabase/functions`.
 - Foto del giorno (APOD), archivio immagini e mappa satellitare (GIBS): il browser li chiama direttamente, senza chiave.
 
+## Altre fonti
+
+- NOAA SWPC (Kp, aurore), lanci (The Space Devs), passaggi ISS (satellite.js): direttamente dal browser.
+- Notizie e lista di rischio ESA, esopianeti: tramite la funzione `nasa`, con cache.
+- La traduzione usa il traduttore integrato del browser; il pulsante compare solo dove esiste.
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.

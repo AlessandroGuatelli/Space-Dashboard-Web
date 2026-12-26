@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const status = (id, text) => { $(`#${id} .status`).textContent = text; };
+const status = (id, text) => { $(`#${id} > .status`).textContent = text; };
 const num = (v, digits = 0) =>
   v == null || v === "" ? "N/D" : Number(v).toLocaleString("it-IT", { maximumFractionDigits: digits });
 
@@ -33,7 +33,7 @@ function table(id, columns, rows, sortable = true) {
     head.append(th);
   });
   fill();
-  $(`#${id} .table`).replaceChildren(el);
+  $(`#${id} > .table`).replaceChildren(el);
 }
 
 // --- ISS ---
@@ -150,8 +150,9 @@ let debounce;
 $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() => { page = 0; showMeteor(); }, 300); };
 
 // --- Schede ---
-const tabs = { iss: showIss, people: showPeople, neo: showNeo, fireball: showFireball, meteor: showMeteor,
-  weather: () => showWeather(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
+const tabs = { iss: showIss, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
+  home: () => showHome(), launches: () => showLaunches(), exo: () => showExo(), news: () => showNews(),
+  weather: () => { showNoaa(); showWeather(); }, epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);
   document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));
@@ -159,7 +160,7 @@ function openTab(id) {
   tabs[id]();
 }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
-addEventListener("DOMContentLoaded", () => openTab("iss"));
+addEventListener("DOMContentLoaded", () => openTab("home"));
 getJson(`${CONFIG.supabaseUrl}/rest/v1/meteorites?select=id&limit=1`, { headers: { apikey: CONFIG.supabaseKey } })
   .then((rows) => { $('[data-tab="meteor"]').hidden = rows.length === 0; })
   .catch(() => {});
