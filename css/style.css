@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; color: #eef3ff;
+  background: #02040a url("img/earth_bg.jpg") center / cover fixed; }
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+h1 { letter-spacing: .04em; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+button, input { font: inherit; border-radius: 999px; border: 1px solid #4b6390; padding: 8px 16px;
+  background: #0d1630; color: inherit; }
+button { cursor: pointer; }
+button.active { background: #2f6fed; border-color: #2f6fed; }
+button:disabled { opacity: .4; cursor: default; }
+input { width: 100%; max-width: 320px; }
+section { display: none; padding: 16px; border-radius: 16px; background: rgba(6, 11, 25, .88); }
+section.active { display: block; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.stats div { padding: 12px; border-radius: 12px; background: #111d3d; font-size: .85rem; color: #a9bbe0; }
+.stats strong { display: block; font-size: 1.3rem; color: #fff; }
+#map { height: 60vh; border-radius: 12px; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #22325c; white-space: nowrap; }
+th { cursor: pointer; color: #a9bbe0; }
+.status:empty { display: none; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; }
+footer { padding: 16px; font-size: .8rem; color: #a9bbe0; }
