@@ -29,5 +29,8 @@ Deno.serve(async (req: Request) => {
       n.is_potentially_hazardous_asteroid ? "Sì" : "No"];
   }).sort((a, b) => String(a[1]).localeCompare(String(b[1])));
   await db.from("neo_cache").upsert({ day: day(0), payload: rows });
-  return reply(rows);
+  // Limite orario della chiave usata: DEMO_KEY ne ha uno molto basso.
+  const response = reply(rows);
+  response.headers.set("x-nasa-limit", res.headers.get("x-ratelimit-limit") ?? "?");
+  return response;
 });
