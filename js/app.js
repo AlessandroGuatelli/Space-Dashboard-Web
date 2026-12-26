@@ -88,35 +88,25 @@ async function showPeople() {
 async function showNeo() {
   status("neo", "Caricamento…");
   try {
-    const day = (offset) => new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10);
-    const key = `neo-${day(0)}`;
-    let rows = JSON.parse(localStorage.getItem(key) || "null");
-    if (!rows) {
-      const d = await getJson(`https://api.nasa.gov/neo/rest/v1/feed?start_date=${day(0)}&end_date=${day(6)}&api_key=${CONFIG.nasaKey}`);
-      rows = Object.values(d.near_earth_objects).flat().map((n) => {
-        const c = n.close_approach_data[0];
-        return [n.name, c.close_approach_date, Math.round(n.estimated_diameter.meters.estimated_diameter_max),
-          Math.round(c.miss_distance.kilometers), Math.round(c.relative_velocity.kilometers_per_hour),
-          n.is_potentially_hazardous_asteroid ? "Sì" : "No"];
-      }).sort((a, b) => a[1].localeCompare(b[1]));
-      localStorage.setItem(key, JSON.stringify(rows));
-    }
+    const rows = await getJson(`${CONFIG.supabaseUrl}/functions/v1/neo`, {
+      headers: { apikey: CONFIG.supabaseAnonKey, Authorization: `Bearer ${CONFIG.supabaseAnonKey}` },
+    });
     table("neo", [{ title: "Nome" }, { title: "Data" }, { title: "Diametro max (m)", format: num },
       { title: "Distanza (km)", format: num }, { title: "Velocità (km/h)", format: num }, { title: "Pericoloso" }], rows);
     status("neo", `${rows.length} asteroidi.`);
   } catch (e) {
-    status("neo", `Dati non disponibili (con DEMO_KEY le richieste sono limitate). ${e.message}`);
+    status("neo", `Dati non disponibili ${e.message}`);
   }
 }
 
-// --- Bolidi (copia del dataset NASA in data/bolidi.json) ---
+// --- Bolidi (copia del dataset NASA su Supabase) ---
 async function showFireball() {
   status("fireball", "Caricamento…");
   try {
-    const d = await getJson("data/bolidi.json");
-    const rows = d.map((b) => [b.date_time_peak_brightness_ut?.slice(0, 10), b.latitude_deg, b.longitude_deg,
-      b.altitude_km, b.velocity_km_s, b.calculated_total_impact_energy_kt])
-      .sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+    const d = await getJson(`${CONFIG.supabaseUrl}/rest/v1/fireballs?select=*&order=peak_time.desc.nullslast`,
+      { headers: { apikey: CONFIG.supabaseKey } });
+    const rows = d.map((b) => [b.peak_time?.slice(0, 10), b.latitude, b.longitude,
+      b.altitude_km, b.velocity_km_s, b.energy_kt]);
     table("fireball", [{ title: "Data" }, { title: "Latitudine" }, { title: "Longitudine" },
       { title: "Altitudine (km)" }, { title: "Velocità (km/s)" }, { title: "Energia (kt)" }], rows);
     status("fireball", `${rows.length} bolidi, dal più recente (${rows[0][0]}).`);

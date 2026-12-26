@@ -12,8 +12,13 @@ Ogni push su `main` pubblica il sito.
 
 ## Bolidi
 
-`data/bolidi.json` è una copia del dataset NASA "Fireball and Bolide Reports"
+La tabella `fireballs` di Supabase contiene una copia del dataset NASA "Fireball and Bolide Reports"
 (https://data.nasa.gov/docs/legacy/Fireball_And_Bolide_Reports/mc52-syum.json). Non si aggiorna da sola.
+
+## Asteroidi
+
+La funzione `neo` (in `supabase/functions`) interroga la NASA una volta al giorno e salva il risultato.
+La chiave si imposta in Supabase come segreto `NASA_API_KEY`; senza, usa `DEMO_KEY`.
 
 ## Meteoriti
 

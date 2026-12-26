@@ -3,6 +3,6 @@
 const CONFIG = {
   supabaseUrl: "https://xafvueazvechpwtfewno.supabase.co",
   supabaseKey: "sb_publishable_QNIcDOmtHONd2qMl0AUN_Q_htQ_Hs-o",
-  // DEMO_KEY ha limiti bassi: una chiave gratuita si ottiene su https://api.nasa.gov
-  nasaKey: "DEMO_KEY",
+  // Chiave "anon", pubblica: serve per chiamare la funzione "neo".
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhhZnZ1ZWF6dmVjaHB3dGZld25vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyNzQ3MzEsImV4cCI6MjExMzg1MDczMX0.sJCX2CFfaUYWH4T9WimGjyjycooPFCEkxzaidrtso-Y",
 };
