@@ -156,10 +156,17 @@ const tabs = { iss: showIss, people: showPeople, neo: () => { showNeo(); showRis
 function openTab(id) {
   clearInterval(timer);
   document.querySelectorAll("section").forEach((s) => s.classList.toggle("active", s.id === id));
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+  document.querySelectorAll("nav [data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+  // Mostra le voci del gruppo che contiene la scheda aperta.
+  const group = $(`nav [data-tab="${id}"]`).closest(".sub")?.dataset.of;
+  document.querySelectorAll("nav.sub").forEach((n) => { n.hidden = n.dataset.of !== group; });
+  document.querySelectorAll("nav [data-group]").forEach((b) => b.classList.toggle("active", b.dataset.group === group));
   tabs[id]();
 }
-document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
+document.querySelectorAll("nav [data-tab]").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
+document.querySelectorAll("nav [data-group]").forEach((b) => {
+  b.onclick = () => openTab($(`nav[data-of="${b.dataset.group}"] [data-tab]`).dataset.tab);
+});
 addEventListener("DOMContentLoaded", () => openTab("home"));
 getJson(`${CONFIG.supabaseUrl}/rest/v1/meteorites?select=id&limit=1`, { headers: { apikey: CONFIG.supabaseKey } })
   .then((rows) => { $('[data-tab="meteor"]').hidden = rows.length === 0; })

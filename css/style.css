@@ -41,3 +41,6 @@ h3 { font-size: 1rem; }
 .card strong { display: block; margin-top: 6px; font-size: 1.15rem; }
 .bars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-bottom: 12px; }
 .bars span { flex: 1; min-height: 2px; background: #2f6fed; }
+nav.sub { margin-top: -6px; }
+nav.sub[hidden] { display: none; }
+nav.sub button { font-size: .9rem; padding: 5px 12px; }

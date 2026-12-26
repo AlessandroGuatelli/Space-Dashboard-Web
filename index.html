@@ -13,21 +13,33 @@
 <body>
   <header>
     <h1>Space Dashboard</h1>
-    <nav>
+    <nav aria-label="Sezioni">
       <button data-tab="home">Home</button>
+      <button data-group="orbit">In orbita</button>
+      <button data-group="earth">Terra e Sole</button>
+      <button data-group="rocks">Asteroidi e meteore</button>
+      <button data-group="explore">Esplora</button>
+      <button id="translate" hidden>Traduci in italiano</button>
+    </nav>
+    <nav class="sub" data-of="orbit" aria-label="In orbita" hidden>
       <button data-tab="iss">ISS in diretta</button>
       <button data-tab="people">Persone nello spazio</button>
+      <button data-tab="launches">Lanci</button>
+    </nav>
+    <nav class="sub" data-of="earth" aria-label="Terra e Sole" hidden>
+      <button data-tab="epic">La Terra oggi</button>
+      <button data-tab="weather">Meteo spaziale</button>
+    </nav>
+    <nav class="sub" data-of="rocks" aria-label="Asteroidi e meteore" hidden>
       <button data-tab="neo">Asteroidi vicini</button>
       <button data-tab="fireball">Bolidi</button>
-      <button data-tab="weather">Meteo spaziale</button>
-      <button data-tab="epic">La Terra oggi</button>
+      <button data-tab="meteor" hidden>Meteoriti</button>
+    </nav>
+    <nav class="sub" data-of="explore" aria-label="Esplora" hidden>
       <button data-tab="apod">Foto del giorno</button>
       <button data-tab="library">Archivio NASA</button>
-      <button data-tab="launches">Lanci</button>
       <button data-tab="exo">Esopianeti</button>
       <button data-tab="news">Notizie ESA</button>
-      <button data-tab="meteor" hidden>Meteoriti</button>
-      <button id="translate" hidden>Traduci in italiano</button>
     </nav>
   </header>
   <main>
