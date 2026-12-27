@@ -50,6 +50,11 @@ $$);
 La città scelta resta nel browser (`localStorage`). Ricerca e nuvole usano Open-Meteo, gratuito per uso non commerciale.
 Il calendario è calcolato nel browser; le date delle stelle cadenti sono indicative.
 
+## Mappa del cielo
+
+`data/sky.json` è ricavato dal catalogo di [d3-celestial](https://github.com/ofrohn/d3-celestial) (licenza in `vendor/d3-celestial`):
+stelle fino alla magnitudine 5 e linee delle costellazioni.
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.

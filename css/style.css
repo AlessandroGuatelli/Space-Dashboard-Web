@@ -54,3 +54,14 @@ nav.sub button { font-size: .9rem; padding: 5px 12px; }
 #place { margin-bottom: 12px; }
 #place summary { cursor: pointer; }
 #place form, #place-results { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#star-canvas { display: block; width: 100%; max-width: 700px; margin: 0 auto 12px; }
+#date-canvas { display: block; width: 100%; max-width: 500px; margin: 0 auto 12px; }
+#date-canvas[hidden] { display: none; }
+#starmap label { display: inline-block; margin: 0 12px 8px 0; }
+#sky-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* Modalità notte: un filtro rosso sopra tutta la pagina, mappe comprese. */
+html.night::after { content: ""; position: fixed; inset: 0; background: #c80000; mix-blend-mode: multiply; pointer-events: none; z-index: 10000; }
+/* Di notte niente foto di sfondo né campi chiari, e mappa del cielo più luminosa. */
+html.night, html.night body { background: #02040a; }
+html.night input, html.night select { background: #0b1430; color: #fff; color-scheme: dark; }
+html.night canvas { filter: grayscale(1) brightness(1.8); }

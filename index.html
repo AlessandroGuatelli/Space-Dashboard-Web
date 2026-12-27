@@ -21,6 +21,7 @@
       <button data-group="sky">Cielo</button>
       <button data-group="explore">Esplora</button>
       <button data-tab="alerts">Avvisi</button>
+      <button id="night" type="button">Modalità notte</button>
       <button id="translate" hidden>Traduci in italiano</button>
     </nav>
     <nav class="sub" data-of="orbit" aria-label="In orbita" hidden>
@@ -41,6 +42,8 @@
     </nav>
     <nav class="sub" data-of="sky" aria-label="Cielo" hidden>
       <button data-tab="sky">Cielo di stasera</button>
+      <button data-tab="starmap">Mappa del cielo</button>
+      <button data-tab="skydate">Il cielo in una data</button>
       <button data-tab="calendar">Calendario</button>
       <button data-tab="solar">Sistema solare</button>
     </nav>
@@ -160,6 +163,28 @@
       <h2>Calendario del cielo: prossimi 12 mesi</h2>
       <div class="content grid"></div>
     </section>
+    <section id="starmap">
+      <h2>Mappa del cielo</h2>
+      <p class="status" role="status"></p>
+      <canvas id="star-canvas" width="800" height="800" role="img" aria-label="Stelle, costellazioni e pianeti sopra di te"></canvas>
+      <label>Ore da adesso <input type="range" id="star-hours" min="0" max="12" value="0"></label>
+      <label>Guardo verso <select id="star-facing"><option value="180">Sud</option><option value="90">Est</option><option value="0">Nord</option><option value="270">Ovest</option></select></label>
+      <button type="button" id="star-compass">Segui la bussola</button>
+      <p class="note">Tienila sopra la testa: il centro è il punto più alto del cielo, il bordo è l'orizzonte.</p>
+    </section>
+    <section id="skydate">
+      <h2>Il cielo in una data</h2>
+      <form id="sky-form">
+        <label>Giorno <input type="date" id="sky-day" min="1900-01-01" max="2100-12-31" required></label>
+        <label>Ora <input type="time" id="sky-hour" value="21:00" required></label>
+        <label>Titolo <input type="text" id="sky-title" maxlength="50" placeholder="Il cielo di quel giorno"></label>
+        <button>Mostra</button>
+      </form>
+      <p class="status" role="status"></p>
+      <canvas id="date-canvas" width="1080" height="1350" hidden role="img" aria-label="Il cielo nella data scelta"></canvas>
+      <button type="button" id="sky-save" hidden>Salva o condividi l'immagine</button>
+      <p class="note">Calcolato per la città scelta in alto. L'immagine riporta il nome della città.</p>
+    </section>
     <section id="solar">
       <h2>Sistema solare</h2>
       <p id="solar-date"></p>
@@ -191,7 +216,7 @@
       <div class="pager"><button id="prev">← Precedenti</button><span id="page"></span><button id="next">Successivi →</button></div>
     </section>
   </main>
-  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, NASA EONET, USGS, Open-Meteo (CC BY 4.0), Supabase</footer>
+  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, NASA EONET, USGS, Open-Meteo (CC BY 4.0), catalogo stelle d3-celestial (BSD), Supabase</footer>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/satellite/satellite.min.js"></script>
   <script src="vendor/astronomy/astronomy.browser.min.js"></script>
@@ -201,5 +226,6 @@
   <script src="js/extra.js"></script>
   <script src="js/more.js"></script>
   <script src="js/place.js"></script>
+  <script src="js/starmap.js"></script>
 </body>
 </html>

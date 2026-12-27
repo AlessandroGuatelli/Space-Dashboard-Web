@@ -154,7 +154,7 @@ const tabs = {
   iss: () => { showIss(); if (getPlace()) showPasses(); }, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
   home: () => showHome(), launches: () => showLaunches(), exo: () => showExo(), news: () => showNews(),
   weather: () => { showNoaa(); showWeather(); },
-  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(), calendar: () => showCalendar(),
+  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(), calendar: () => showCalendar(), starmap: () => showStarmap(), skydate: () => showSkydate(),
   missions: () => showMissions(), alerts: () => showAlerts(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);
