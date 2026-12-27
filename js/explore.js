@@ -25,7 +25,7 @@ const isoDay = (ago) => new Date(Date.now() - ago * DAY).toISOString().slice(0, 
 function satelliteUrl(place, half, day) {
   const wide = half * 1.5;
   const box = [place.longitude - wide, place.latitude - half, place.longitude + wide, place.latitude + half].map((v) => v.toFixed(3));
-  return `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&SRS=EPSG:4326&BBOX=${box}&WIDTH=900&HEIGHT=600&FORMAT=image/jpeg&TIME=${day}`;
+  return `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&SRS=EPSG:4326&BBOX=${box}&WIDTH=900&HEIGHT=600&FORMAT=image/jpeg&TIME=${day}`;
 }
 async function showCitysat() {
   for (const [id, ago] of [["#sat-before", 30], ["#sat-after", 1]]) {
