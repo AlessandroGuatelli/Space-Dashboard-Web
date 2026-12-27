@@ -45,6 +45,11 @@ select cron.schedule('push-tick', '*/5 * * * *', $$
 $$);
 ```
 
+## Città, nuvole e calendario
+
+La città scelta resta nel browser (`localStorage`). Ricerca e nuvole usano Open-Meteo, gratuito per uso non commerciale.
+Il calendario è calcolato nel browser; le date delle stelle cadenti sono indicative.
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.

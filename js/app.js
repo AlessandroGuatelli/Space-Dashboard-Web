@@ -150,10 +150,11 @@ let debounce;
 $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() => { page = 0; showMeteor(); }, 300); };
 
 // --- Schede ---
-const tabs = { iss: showIss, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
+const tabs = {
+  iss: () => { showIss(); if (getPlace()) showPasses(); }, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
   home: () => showHome(), launches: () => showLaunches(), exo: () => showExo(), news: () => showNews(),
   weather: () => { showNoaa(); showWeather(); },
-  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(),
+  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(), calendar: () => showCalendar(),
   missions: () => showMissions(), alerts: () => showAlerts(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);

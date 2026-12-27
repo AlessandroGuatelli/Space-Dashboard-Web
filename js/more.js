@@ -1,32 +1,25 @@
 // --- Cielo, sistema solare, globo 3D, eventi sulla Terra, missioni, avvisi ---
 const DAY = 864e5;
-function position() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) return reject(new Error("Questo browser non fornisce la posizione."));
-    navigator.geolocation.getCurrentPosition((p) => resolve(p.coords), () => reject(new Error("Posizione non concessa.")));
-  });
-}
-
 // --- Cielo di stasera ---
 const PLANETS = [["Mercury", "Mercurio"], ["Venus", "Venere"], ["Mars", "Marte"], ["Jupiter", "Giove"], ["Saturn", "Saturno"], ["Uranus", "Urano"], ["Neptune", "Nettuno"]];
 const MOON = ["Luna nuova 🌑", "Luna crescente 🌒", "Primo quarto 🌓", "Gibbosa crescente 🌔", "Luna piena 🌕", "Gibbosa calante 🌖", "Ultimo quarto 🌗", "Luna calante 🌘"];
-const time = (t) => (t ? t.date.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : "–");
+const time = (t) => (t ? inPlace(t.date, { hour: "2-digit", minute: "2-digit" }) : "–");
 function showSky() {
   const now = new Date();
   const angle = Astronomy.MoonPhase(now);
   const lit = Astronomy.Illumination("Moon", now).phase_fraction;
   const full = Astronomy.SearchMoonPhase(180, now, 40);
+  if (getPlace()) showPlanets();
+  else $("#tonight").textContent = "";
   $("#moon").textContent = `${MOON[Math.round(angle / 45) % 8]} · illuminata al ${Math.round(lit * 100)}% · prossima Luna piena il ${full.date.toLocaleDateString("it-IT")}`;
 }
-$("#find-planets").onclick = async () => {
-  status("sky", "Cerco la tua posizione…");
+async function showPlanets() {
+  status("sky", "Calcolo…");
   try {
     const c = await position();
     const observer = new Astronomy.Observer(c.latitude, c.longitude, 0);
-    const evening = new Date();
-    evening.setHours(21, 0, 0, 0);
-    const noon = new Date(evening);
-    noon.setHours(12);
+    const evening = todayAt(21);
+    const noon = todayAt(12);
     table("sky", [{ title: "Pianeta" }, { title: "Alle 21" }, { title: "Altezza" }, { title: "Sorge" }, { title: "Tramonta" }, { title: "Magnitudine" }],
       PLANETS.map(([body, name]) => {
         const eq = Astronomy.Equator(body, evening, observer, true, true);
@@ -35,11 +28,13 @@ $("#find-planets").onclick = async () => {
         return [name, seen, `${Math.round(alt)}°`, time(Astronomy.SearchRiseSet(body, observer, 1, noon, 1)),
           time(Astronomy.SearchRiseSet(body, observer, -1, noon, 1)), num(Astronomy.Illumination(body, evening).mag, 1)];
       }));
-    status("sky", "Calcolato nel tuo browser per stasera. La posizione non viene inviata.");
+    status("sky", `Pianeti calcolati nel tuo browser per stasera${getPlace() ? `, ora di ${getPlace().name}` : ""}.`);
+    $("#tonight").textContent = `Alle 21, ${cloudText(await cloudsAt(c, +evening))}.`;
   } catch (e) {
     status("sky", e.message);
   }
-};
+}
+$("#find-planets").onclick = showPlanets;
 
 // --- Sistema solare ---
 function svg(tag, attrs, text) {

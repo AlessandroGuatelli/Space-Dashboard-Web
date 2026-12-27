@@ -147,23 +147,23 @@ function findPasses(tle, observer, start) {
 }
 const compass = (azimuth) => ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round(satellite.radiansToDegrees(azimuth) / 45) % 8];
 
-$("#find-passes").onclick = () => {
+async function showPasses() {
   const out = $("#passes");
-  out.textContent = "Cerco la tua posizione…";
-  if (!navigator.geolocation) { out.textContent = "Questo browser non fornisce la posizione."; return; }
-  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
-    try {
-      const tle = await getJson("https://api.wheretheiss.at/v1/satellites/25544/tles");
-      const observer = { latitude: satellite.degreesToRadians(coords.latitude),
-        longitude: satellite.degreesToRadians(coords.longitude), height: 0 };
-      const passes = findPasses(tle, observer, Date.now()).filter((p) => p.visible);
-      out.replaceChildren(el("p", passes.length ? "Passaggi visibili a occhio nudo nei prossimi 3 giorni:" : "Nessun passaggio visibile nei prossimi 3 giorni."),
-        ...passes.map((p) => el("p", `${dateTime(p.start)} · circa ${Math.max(1, Math.round((p.end - p.start) / 6e4))} min · appare a ${compass(p.azimuth)} · altezza massima ${Math.round(p.max)}°`)));
-    } catch (e) {
-      out.textContent = `Calcolo non riuscito. ${e.message}`;
-    }
-  }, () => { out.textContent = "Posizione non concessa."; });
-};
+  out.textContent = "Calcolo i passaggi…";
+  try {
+    const coords = await position();
+    const tle = await getJson("https://api.wheretheiss.at/v1/satellites/25544/tles");
+    const observer = { latitude: satellite.degreesToRadians(coords.latitude),
+      longitude: satellite.degreesToRadians(coords.longitude), height: 0 };
+    const passes = findPasses(tle, observer, Date.now()).filter((p) => p.visible);
+    const lines = await Promise.all(passes.map(async (p) =>
+      el("p", `${placeDateTime(p.start)} · circa ${Math.max(1, Math.round((p.end - p.start) / 6e4))} min · appare a ${compass(p.azimuth)} · altezza massima ${Math.round(p.max)}° · ${cloudText(await cloudsAt(coords, p.start))}`)));
+    out.replaceChildren(el("p", passes.length ? "Passaggi visibili a occhio nudo nei prossimi 3 giorni:" : "Nessun passaggio visibile nei prossimi 3 giorni."), ...lines);
+  } catch (e) {
+    out.textContent = `Calcolo non riuscito. ${e.message}`;
+  }
+}
+$("#find-passes").onclick = showPasses;
 
 // --- Traduzione (traduttore integrato nel browser, dove c'è) ---
 let translator = null;
@@ -199,7 +199,12 @@ function showHome() {
     work().then((text) => { value.textContent = text; }).catch(() => { value.textContent = "Non disponibile"; });
     return c;
   };
+  const place = getPlace();
   box.replaceChildren(
+    ...(place ? [card(`Stasera a ${place.name}`, "sky", async () => {
+      const text = cloudText(await cloudsAt(place, +todayAt(21)));
+      return text[0].toUpperCase() + text.slice(1);
+    })] : []),
     card("La ISS adesso", "iss", async () => {
       const p = await getJson("https://api.wheretheiss.at/v1/satellites/25544");
       return `${num(p.latitude, 1)}°, ${num(p.longitude, 1)}°`;

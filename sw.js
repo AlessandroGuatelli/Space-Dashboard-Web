@@ -1,5 +1,5 @@
 // Rete prima di tutto; la copia salvata serve solo quando manca la connessione.
-const CACHE = "space-v2";
+const CACHE = "space-v3";
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
