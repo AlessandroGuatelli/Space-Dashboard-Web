@@ -192,7 +192,9 @@ if ("Translator" in self) {
 // --- Pagina iniziale ---
 function showHome() {
   const box = $("#home .content");
+  const hidden = hiddenCards();
   const card = (title, tab, work) => {
+    if (hidden.includes(tab)) return "";
     const c = el("button", "", { className: "card", type: "button", onclick: () => openTab(tab) });
     const value = el("strong", "…");
     c.append(el("span", title), value);

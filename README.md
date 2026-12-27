@@ -55,6 +55,11 @@ Il calendario è calcolato nel browser; le date delle stelle cadenti sono indica
 `data/sky.json` è ricavato dal catalogo di [d3-celestial](https://github.com/ofrohn/d3-celestial) (licenza in `vendor/d3-celestial`):
 stelle fino alla magnitudine 5 e linee delle costellazioni.
 
+## Altre sezioni
+
+Sole (NASA SDO, NOAA), città dallo spazio (NASA GIBS), aurora (NOAA OVATION), galassie (foto dalla NASA Image Library),
+ritratti dell'equipaggio (Wikimedia Commons). Diario, città e scelta dei riquadri restano nel browser.
+
 ## Meteoriti
 
 La scheda compare solo quando la tabella contiene dati.

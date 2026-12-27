@@ -79,6 +79,7 @@ async function showPeople() {
     const d = await getJson("https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json");
     table("people", [{ title: "Nome" }, { title: "Veicolo" }, { title: "Agenzia" }, { title: "Ruolo" }, { title: "Paese" }],
       d.people.map((p) => [p.name, p.spacecraft, p.agency, p.position, p.country]));
+    $("#people > .content").replaceChildren(...d.people.map(crewCard));
     status("people", `${d.people.length} persone in orbita.`);
   } catch (e) {
     status("people", `Dati non disponibili. ${e.message}`);
@@ -153,8 +154,8 @@ $("#search").oninput = () => { clearTimeout(debounce); debounce = setTimeout(() 
 const tabs = {
   iss: () => { showIss(); if (getPlace()) showPasses(); }, people: showPeople, neo: () => { showNeo(); showRisk(); }, fireball: showFireball, meteor: showMeteor,
   home: () => showHome(), launches: () => showLaunches(), exo: () => showExo(), news: () => showNews(),
-  weather: () => { showNoaa(); showWeather(); },
-  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(), calendar: () => showCalendar(), starmap: () => showStarmap(), skydate: () => showSkydate(),
+  weather: () => { showNoaa(); showAurora(); showWeather(); },
+  globe: () => showGlobe(), events: () => showEvents(), sky: () => showSky(), solar: () => drawSolar(), calendar: () => showCalendar(), starmap: () => showStarmap(), skydate: () => showSkydate(), sun: () => showSun(), citysat: () => showCitysat(), deepsky: () => showDeepsky(), diary: () => showDiary(),
   missions: () => showMissions(), alerts: () => showAlerts(), epic: () => showEpic(), apod: () => showApod(), library: () => {} };
 function openTab(id) {
   clearInterval(timer);

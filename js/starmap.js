@@ -57,6 +57,13 @@ function drawSky(ctx, data, { cx, cy, radius, date, coords, heading = 180 }) {
     const p = project(ra, dec);
     if (p) label(name, [p[0], p[1] - 6 * unit], "#cfd8ee", 10);
   }
+  for (const [code, , ra, dec] of DEEP) {
+    const p = project(ra, dec);
+    if (!p) continue;
+    ctx.strokeStyle = "#7fe0c3";
+    ctx.beginPath(); ctx.arc(p[0], p[1], 3.5 * unit, 0, 2 * Math.PI); ctx.stroke();
+    label(code, [p[0], p[1] + 12 * unit], "#7fe0c3", 9);
+  }
   const observer = new Astronomy.Observer(coords.latitude, coords.longitude, 0);
   const visible = [];
   for (const [body, name] of [["Moon", "Luna"], ...PLANETS.slice(0, 5)]) {

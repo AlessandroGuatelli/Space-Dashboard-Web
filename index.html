@@ -34,6 +34,8 @@
       <button data-tab="epic">La Terra oggi</button>
       <button data-tab="weather">Meteo spaziale</button>
       <button data-tab="events">Eventi sulla Terra</button>
+      <button data-tab="sun">Il Sole oggi</button>
+      <button data-tab="citysat">La tua città dallo spazio</button>
     </nav>
     <nav class="sub" data-of="rocks" aria-label="Asteroidi e meteore" hidden>
       <button data-tab="neo">Asteroidi vicini</button>
@@ -45,6 +47,8 @@
       <button data-tab="starmap">Mappa del cielo</button>
       <button data-tab="skydate">Il cielo in una data</button>
       <button data-tab="calendar">Calendario</button>
+      <button data-tab="deepsky">Galassie e nebulose</button>
+      <button data-tab="diary">Diario</button>
       <button data-tab="solar">Sistema solare</button>
     </nav>
     <nav class="sub" data-of="explore" aria-label="Esplora" hidden>
@@ -70,6 +74,16 @@
     <section id="home">
       <h2>Lo spazio in questo momento</h2>
       <div class="content cards"></div>
+      <details id="home-choose">
+        <summary>Scegli i riquadri</summary>
+        <label><input type="checkbox" value="sky"> Stasera da te</label>
+        <label><input type="checkbox" value="iss"> ISS</label>
+        <label><input type="checkbox" value="people"> Persone nello spazio</label>
+        <label><input type="checkbox" value="neo"> Asteroide più vicino</label>
+        <label><input type="checkbox" value="launches"> Prossimo lancio</label>
+        <label><input type="checkbox" value="weather"> Indice Kp</label>
+        <label><input type="checkbox" value="apod"> Foto del giorno</label>
+      </details>
     </section>
     <section id="iss">
       <div class="stats">
@@ -89,6 +103,7 @@
       <h2>Persone nello spazio</h2>
       <p class="status" role="status"></p>
       <div class="table"></div>
+      <div class="content grid"></div>
     </section>
     <section id="neo">
       <h2>Asteroidi in avvicinamento nei prossimi 7 giorni</h2>
@@ -104,6 +119,8 @@
     <section id="weather">
       <h2>Meteo spaziale</h2>
       <div id="noaa"><h3>Situazione ora (NOAA)</h3><p class="status" role="status"></p><div class="content"></div></div>
+      <h3>Aurora da te</h3>
+      <p id="aurora" role="status"></p>
       <h3>Avvisi NASA</h3>
       <p class="status" role="status"></p>
       <div class="content"></div>
@@ -185,6 +202,40 @@
       <button type="button" id="sky-save" hidden>Salva o condividi l'immagine</button>
       <p class="note">Calcolato per la città scelta in alto. L'immagine riporta il nome della città.</p>
     </section>
+    <section id="sun">
+      <h2>Il Sole oggi</h2>
+      <p class="status" role="status"></p>
+      <div class="content grid"></div>
+    </section>
+    <section id="citysat">
+      <h2>La tua città dallo spazio</h2>
+      <label>Primo giorno <input type="date" id="sat-before" min="2000-02-25"></label>
+      <label>Secondo giorno <input type="date" id="sat-after" min="2000-02-25"></label>
+      <label>Area <select id="sat-zoom"><option value="1">Dintorni</option><option value="3" selected>Regione</option><option value="8">Paese</option></select></label>
+      <p class="status" role="status"></p>
+      <div id="compare" hidden>
+        <img id="sat-img-after" alt="Secondo giorno">
+        <img id="sat-img-before" alt="Primo giorno">
+        <span></span>
+      </div>
+      <input type="range" id="sat-slider" min="0" max="100" value="50" aria-label="Confronta i due giorni">
+    </section>
+    <section id="deepsky">
+      <h2>Galassie e nebulose</h2>
+      <div class="content grid"></div>
+    </section>
+    <section id="diary">
+      <h2>Diario delle osservazioni</h2>
+      <form id="diary-form">
+        <label>Giorno <input type="date" id="diary-day" required></label>
+        <label>Cosa hai visto <input type="text" id="diary-what" maxlength="80" required></label>
+        <label>Note <textarea id="diary-notes" maxlength="1000" rows="3"></textarea></label>
+        <button>Aggiungi</button>
+      </form>
+      <p class="status" role="status"></p>
+      <div class="content"></div>
+      <p class="note">Il diario resta solo su questo dispositivo: se cancelli i dati del browser, si perde.</p>
+    </section>
     <section id="solar">
       <h2>Sistema solare</h2>
       <p id="solar-date"></p>
@@ -216,7 +267,7 @@
       <div class="pager"><button id="prev">← Precedenti</button><span id="page"></span><button id="next">Successivi →</button></div>
     </section>
   </main>
-  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, NASA EONET, USGS, Open-Meteo (CC BY 4.0), catalogo stelle d3-celestial (BSD), Supabase</footer>
+  <footer>Dati: wheretheiss.at, international-space-station-APIs, NASA NeoWs, NASA Open Data, APOD, EPIC, DONKI, GIBS, NASA Image Library, NASA Exoplanet Archive, NOAA SWPC, ESA, The Space Devs, NASA EONET, NASA SDO, Wikimedia Commons, USGS, Open-Meteo (CC BY 4.0), catalogo stelle d3-celestial (BSD), Supabase</footer>
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/satellite/satellite.min.js"></script>
   <script src="vendor/astronomy/astronomy.browser.min.js"></script>
@@ -227,5 +278,6 @@
   <script src="js/more.js"></script>
   <script src="js/place.js"></script>
   <script src="js/starmap.js"></script>
+  <script src="js/explore.js"></script>
 </body>
 </html>
