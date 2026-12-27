@@ -167,6 +167,10 @@ function skyEvents(start, place) {
   return events.sort((x, y) => x.date - y.date);
 }
 function showCalendar() {
+  $("#calendar .content").replaceChildren(el("p", "Calcolo il calendario…"));
+  setTimeout(drawCalendar, 50);
+}
+function drawCalendar() {
   $("#calendar .content").replaceChildren(...skyEvents(new Date(), getPlace()).map((e) => {
     const card = el("article");
     card.append(el("strong", e.title), el("p", inPlace(e.date, { dateStyle: "full" })), el("p", e.detail, { className: "note" }));

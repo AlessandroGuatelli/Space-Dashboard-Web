@@ -119,8 +119,10 @@ async function showGlobe() {
       direct.intensity *= 3;
     }
     await updateGlobe();
-    clearInterval(timer);
-    if ($("#globe").classList.contains("active")) timer = setInterval(updateGlobe, 5000);
+    if ($("#globe").classList.contains("active")) {
+      clearInterval(timer);
+      timer = setInterval(updateGlobe, 5000);
+    }
   } catch (e) {
     status("globe", `Il globo non è disponibile su questo dispositivo. ${e.message}`);
   }

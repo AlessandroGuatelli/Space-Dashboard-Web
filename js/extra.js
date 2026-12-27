@@ -100,7 +100,7 @@ const showExo = () => load("exo", async (box) => {
     bars(d.years.map((y) => ({ title: y[0], value: y[1] })), "Esopianeti scoperti per anno"));
   drawPlanets();
   const total = d.years.reduce((sum, y) => sum + y[1], 0);
-  return `${num(total)} esopianeti confermati. La ricerca riguarda i ${num(planets.length)} più recenti.`;
+  return `${num(total)} esopianeti confermati. La ricerca li comprende tutti; la tabella ne mostra al massimo 100.`;
 });
 
 // --- Passaggi della ISS ---

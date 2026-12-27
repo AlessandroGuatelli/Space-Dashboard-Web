@@ -25,6 +25,8 @@ function table(id, columns, rows, sortable = true) {
   columns.forEach((c, i) => {
     const th = document.createElement("th");
     th.textContent = c.title;
+    if (sortable) th.tabIndex = 0;
+    if (sortable) th.onkeydown = (e) => { if (e.key === "Enter") th.onclick(); };
     if (sortable) th.onclick = () => {
       rows.sort((a, b) => String(a[i] ?? "").localeCompare(String(b[i] ?? ""), "it", { numeric: true }) * (asc ? 1 : -1));
       asc = !asc;
@@ -37,7 +39,7 @@ function table(id, columns, rows, sortable = true) {
 }
 
 // --- ISS ---
-let map, marker, trail, timer;
+let map, marker, trail, timer, follow = true;
 async function updateIss() {
   try {
     const p = await getJson("https://api.wheretheiss.at/v1/satellites/25544");
@@ -51,7 +53,7 @@ async function updateIss() {
     if (points.length && Math.abs(points.at(-1).lng - p.longitude) > 180) trail.setLatLngs([]);
     trail.addLatLng(pos);
     marker.setLatLng(pos).addTo(map);
-    map.panTo(pos);
+    if (follow) map.panTo(pos);
     status("iss", "");
   } catch (e) {
     status("iss", `Posizione non disponibile. ${e.message}`);
@@ -66,7 +68,10 @@ function showIss() {
     L.control.layers({ Mappa: streets, Satellite: satelliteLayer() }).addTo(map);
     marker = L.marker([0, 0]);
     trail = L.polyline([], { color: "#e0383e" }).addTo(map);
+    map.on("dragstart", () => { follow = false; });
   }
+  follow = true;
+  trail.setLatLngs([]);
   map.invalidateSize();
   updateIss();
   timer = setInterval(updateIss, 5000);
@@ -97,7 +102,7 @@ async function showNeo() {
       { title: "Distanza (km)", format: num }, { title: "Velocità (km/h)", format: num }, { title: "Pericoloso" }], rows);
     status("neo", `${rows.length} asteroidi.`);
   } catch (e) {
-    status("neo", `Dati non disponibili ${e.message}`);
+    status("neo", `Dati non disponibili. ${e.message}`);
   }
 }
 

@@ -52,7 +52,7 @@ const feeds: Record<string, { hours: number; load: () => Promise<unknown> }> = {
     hours: 24,
     async load() {
       const [planets, years] = await Promise.all([
-        tap("select top 1500 pl_name,hostname,disc_year,discoverymethod,pl_rade,sy_dist from pscomppars order by disc_year desc,pl_name"),
+        tap("select pl_name,hostname,disc_year,discoverymethod,pl_rade,sy_dist from pscomppars order by disc_year desc,pl_name"),
         tap("select disc_year,count(*) as n from pscomppars group by disc_year order by disc_year"),
       ]);
       return {
